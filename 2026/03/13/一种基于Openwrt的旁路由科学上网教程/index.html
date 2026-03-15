@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Hexo | Hexo</title><meta name="author" content="John Doe"><meta name="copyright" content="John Doe"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一种基于Openwrt的旁路由科学上网教程使用设备​	raspberry Pi 5  ​	TL-XDR5430 易捷版V2.0 AX5400 ​	读卡器 网络拓扑​	运营商 - &gt; 主路由器 - &gt; 设备 ​	or(校园网)				|- &gt; 旁路由 由安装了openclash的旁路由作为科学上网的DNS核心，故核心在于旁路由的DNS服务器指向自身127.0.0.1 ​	侵入式：更">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hexo">
+<meta property="og:url" content="http://example.com/2026/03/13/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="一种基于Openwrt的旁路由科学上网教程使用设备​	raspberry Pi 5  ​	TL-XDR5430 易捷版V2.0 AX5400 ​	读卡器 网络拓扑​	运营商 - &gt; 主路由器 - &gt; 设备 ​	or(校园网)				|- &gt; 旁路由 由安装了openclash的旁路由作为科学上网的DNS核心，故核心在于旁路由的DNS服务器指向自身127.0.0.1 ​	侵入式：更">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="http://example.com/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-03-13T14:40:37.639Z">
+<meta property="article:modified_time" content="2026-03-13T01:20:39.775Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/img/butterfly-icon.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "",
+  "url": "http://example.com/2026/03/13/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B/",
+  "image": "http://example.com/img/butterfly-icon.png",
+  "datePublished": "2026-03-13T14:40:37.639Z",
+  "dateModified": "2026-03-13T01:20:39.775Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "John Doe",
+      "url": "http://example.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/2026/03/13/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Hexo',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Hexo</span></a><a class="nav-page-title" href="/"><span class="site-name">Hexo</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"></div></nav><div id="post-info"><h1 class="post-title">Untitled</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-03-13T14:40:37.639Z" title="Created 2026-03-13 22:40:37">2026-03-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-03-13T01:20:39.775Z" title="Updated 2026-03-13 09:20:39">2026-03-13</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="一种基于Openwrt的旁路由科学上网教程"><a href="#一种基于Openwrt的旁路由科学上网教程" class="headerlink" title="一种基于Openwrt的旁路由科学上网教程"></a>一种基于Openwrt的旁路由科学上网教程</h1><h2 id="使用设备"><a href="#使用设备" class="headerlink" title="使用设备"></a>使用设备</h2><p>​	raspberry Pi 5 </p>
+<p>​	TL-XDR5430 易捷版V2.0 AX5400</p>
+<p>​	读卡器</p>
+<h2 id="网络拓扑"><a href="#网络拓扑" class="headerlink" title="网络拓扑"></a>网络拓扑</h2><p>​	运营商 - &gt; 主路由器 - &gt; 设备</p>
+<p>​	or(校园网)				|- &gt; 旁路由</p>
+<p>由安装了openclash的旁路由作为科学上网的DNS核心，故核心在于旁路由的DNS服务器指向自身127.0.0.1</p>
+<p>​	侵入式：更改主路由器的DNS与网关并指向旁路由，使得原有的路由器下的所有用户数据包均通过旁路由，连接在此路由器上的用户均可以科学上网。</p>
+<p>​	非侵入式：仅仅更改需要的设备的DNS与网关使其指向旁路由，原路由器下的其他设备正常上网，不通过旁路由。这也意味着旁路由不会对局域网内的其他设备造成不良影响。</p>
+<h2 id="具体步骤"><a href="#具体步骤" class="headerlink" title="具体步骤"></a>具体步骤</h2><h3 id="事前准备"><a href="#事前准备" class="headerlink" title="事前准备"></a>事前准备</h3><p>​	参考<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=JfSJmPFiL_s">【从零开始】最详细的新手入门软路由指南，家庭全设备科学上网看这篇就够了！什么是软路由？为什么要软路由？小白怎么上手软路由？软路由和硬路由的区别？软路由科普，固件选择，刷机，配置软路由，主路由、旁路由</a></p>
+<h4 id="烧录固件"><a href="#烧录固件" class="headerlink" title="烧录固件"></a>烧录固件</h4><p>​	从官方网站处下载一份openwrt系统的镜像文件，注意按照需要刷入固件的设备型号以及CPU架构选择。此处本人选择了Openwrt的衍生系统immortalwrt，个人体验该系统使用更为流畅，且为中文设计，更加易读，包管理器的使用不需要科学上网（主要是本人在使用Openwrt时由于包管理器的网络连接不稳定无法安装所需要的Openclash以及luci包）。读者也可以使用其他的已经搭载了几乎所有需要的插件的系统，只是需要注意内存卡大小以及所使用设备的处理器性能。（当然仅用于实现本文内容所需要的插件极少，使用更加干净的包能够提高处理速度）</p>
+<p>​	将插入了闪存卡的读卡器插入电脑，使用Rufus进行刷入。待烧录完成后即可将闪存卡重新插回至设备。</p>
+<p>​	此处需要注意的是，openwrt系统初始的IP地址为192.168.1.1，可能与当前所在网络的设备（特别是路由器）冲突，由于在树莓派上操作较为繁琐，本人选择更改路由器的IP地址。</p>
+<p>本人在这里设置的是192.168.1.2。</p>
+<h4 id="优化界面（可选）"><a href="#优化界面（可选）" class="headerlink" title="优化界面（可选）"></a>优化界面（可选）</h4><p>​	之后通过连接在主路由器上的电脑浏览器输入192.168.1.1即可进入Immortalwrt的页面。</p>
+<p>​	进入软件包页面并更新列表，依次安装luci-theme-argon（argon），luci-i18n-yd-ttyd-zh_cn（ttyd命令行），更新页面为易于操作的样式。</p>
+<h3 id="部署Openclash"><a href="#部署Openclash" class="headerlink" title="部署Openclash"></a>部署Openclash</h3><p>​	同样在软件包页面，安装openclash（其他科学上网插件还有homeproxy， passwall，此处不一一介绍）。在配置订阅页面，输入机场的clash订阅链接即可。</p>
+<p>​	之后在插件设置-模式设置中，将Fake-IP模式更改为Redir-Host混合模式，防止Fake-IP的IP与主路由器的DHCP服务分发的地址冲突。</p>
+<p>​	注意：openclash的版本需更新至Mihomo的内核才可支持部分机场链接。</p>
+<h3 id="配置网络接口信息"><a href="#配置网络接口信息" class="headerlink" title="配置网络接口信息"></a>配置网络接口信息</h3><p>​	注意到本人使用的raspberrypi5仅有一个网口，作为独臂路由使用。旁路由的配置不需要wan口，在接口处仅保留一个桥接的lan口即可。</p>
+<p>​	本人设备参数：路由器192.168.1.2</p>
+<p>​				旁路由192.168.1.1</p>
+<h4 id="接口配置："><a href="#接口配置：" class="headerlink" title="接口配置："></a>接口配置：</h4><blockquote>
+<p>静态地址192.168.1.1</p>
+<p>子网掩码255.255.255.0</p>
+<p>IPv4网关192.168.1.2</p>
+<p>IPv4广播地址192.168.1.255</p>
+<p>DNS服务器127.0.0.1</p>
+<p>禁用IPv6分配长度</p>
+<p>DHCP服务器：忽略此接口</p>
+<p>禁用RA服务器，DHCPv6服务</p>
+</blockquote>
+<h4 id="防火墙配置"><a href="#防火墙配置" class="headerlink" title="防火墙配置"></a>防火墙配置</h4><blockquote>
+<p>启用IP动态伪装</p>
+</blockquote>
+<p><del>其实本人并未找到IP动态伪装选项，可能默认为勾选</del></p>
+<blockquote>
+<p>去除 启用 SYN-flood 防御<br>去除 启用FullCone-NAT</p>
+</blockquote>
+<p>（后面两个根据gpt说法其实无所谓，因而本人事实上启用了上述的两个服务）</p>
+<h4 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h4><p>对于非侵入式，上述配置完成后想要科学上网的终端只需要将自身的DHCP服务改为手动设置</p>
+<blockquote>
+<p>IPv4 192.168.1.x（随意）</p>
+<p>子网掩码255.255.255.0</p>
+<p>IPv4网关 192.168.1.1（旁路由）</p>
+<p>DNS服务器 192.168.1.1</p>
+</blockquote>
+<p>而对于侵入式由于作者为校园网环境，没有进行测试，理论上将主路由的网关设置为192.168.1.1（旁路由），再在终端开启自动配置IP服务即可</p>
+<h2 id="未解决的问题"><a href="#未解决的问题" class="headerlink" title="未解决的问题"></a>未解决的问题</h2><p>当前Openclash还未打开DNS代理，个人理解为当前访问外网时使用openclash的redirHost模式内置的映射表。尝试打开DNS代理后无法连接外网。</p>
+<p>以及对于一些知名度较低的网站和博客加载较慢，对于校园网下的域名访问极不稳定，有时可以访问但访问速度较慢，远不及直连校园网，有时一直无法访问。</p>
+<p>且对于chatgpt的访问速度极慢，不如直接在电脑上开启系统代理</p>
+<p>ai给出的方法是在防火墙上设置规则，但是这一方案仅仅针对特定网站，故没有采纳。</p>
+<p>关于区域绕过：</p>
+<p>ai解释为对于国内网站的域名解析不经过旁路由。但当打开大陆区域绕过时，手机端大陆网站正常访问，国外网站卡顿，但也能连接，设置上显示已连接但无互联网连接。</p>
+<p>电脑端大陆网站无法访问，仅能访问国外网站，而且效果不如直接开启flclash。</p>
+<p>个人理解为此处为对于电脑，我仅仅设置了旁路由的网关以及dns，没有设置备选dns，但是对于手机自动设置了备选dns为Google的8.8.4.4，所以能够正常上网。</p>
+<p>3.13发现对于校园网中指定的教学网，在使用flclash的情况下无法正常访问，因而推测前面问题可能部分来自于机场节点的自身问题。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">John Doe</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/03/13/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B/">http://example.com/2026/03/13/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/03/13/hello-world/" title="Hello World"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">Hello World</div></div><div class="info-2"><div class="info-item-1">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub. Quick StartCreate a new post1$ hexo new &quot;My New Post&quot;  More info: Writing Run server1$ hexo server  More info: Server Generate static files1$ hexo generate  More info: Generating Deploy to remote sites1$ hexo deploy  More info: Deployment </div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">John Doe</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B"><span class="toc-number">1.</span> <span class="toc-text">一种基于Openwrt的旁路由科学上网教程</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E8%AE%BE%E5%A4%87"><span class="toc-number">1.1.</span> <span class="toc-text">使用设备</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91"><span class="toc-number">1.2.</span> <span class="toc-text">网络拓扑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B7%E4%BD%93%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.3.</span> <span class="toc-text">具体步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E5%89%8D%E5%87%86%E5%A4%87"><span class="toc-number">1.3.1.</span> <span class="toc-text">事前准备</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%83%A7%E5%BD%95%E5%9B%BA%E4%BB%B6"><span class="toc-number">1.3.1.1.</span> <span class="toc-text">烧录固件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BC%98%E5%8C%96%E7%95%8C%E9%9D%A2%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89"><span class="toc-number">1.3.1.2.</span> <span class="toc-text">优化界面（可选）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%83%A8%E7%BD%B2Openclash"><span class="toc-number">1.3.2.</span> <span class="toc-text">部署Openclash</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E4%BF%A1%E6%81%AF"><span class="toc-number">1.3.3.</span> <span class="toc-text">配置网络接口信息</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8E%A5%E5%8F%A3%E9%85%8D%E7%BD%AE%EF%BC%9A"><span class="toc-number">1.3.3.1.</span> <span class="toc-text">接口配置：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%98%B2%E7%81%AB%E5%A2%99%E9%85%8D%E7%BD%AE"><span class="toc-number">1.3.3.2.</span> <span class="toc-text">防火墙配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9C%80%E5%90%8E"><span class="toc-number">1.3.3.3.</span> <span class="toc-text">最后</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AA%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">1.4.</span> <span class="toc-text">未解决的问题</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/13/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EOpenwrt%E7%9A%84%E6%97%81%E8%B7%AF%E7%94%B1%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E6%95%99%E7%A8%8B/" title="Untitled">Untitled</a><time datetime="2026-03-13T14:40:37.639Z" title="Created 2026-03-13 22:40:37">2026-03-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/13/hello-world/" title="Hello World">Hello World</a><time datetime="2026-03-13T13:46:57.066Z" title="Created 2026-03-13 21:46:57">2026-03-13</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By John Doe</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
